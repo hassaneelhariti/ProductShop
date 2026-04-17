@@ -1,0 +1,33 @@
+<div class="card p-3 mb-3">
+  <div class="row g-3 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label">Recherche</label>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="searchText"
+        placeholder="Nom ou marque..."
+        [style.borderColor]="searchText ? '#22c55e' : '#d1d5db'"
+      />
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Catégorie</label>
+      <select class="form-select" [(ngModel)]="selectedCategory">
+        @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Prix max : {{ maxPrice | currency:'EUR' }}</label>
+      <input type="range" class="form-range" [(ngModel)]="maxPrice" min="0" max="2000" step="50" />
+    </div>
+
+    <div class="col-md-2 d-flex gap-2">
+      <button class="btn btn-primary btn-sm" (click)="onFilter()" [disabled]="isDefault">Filtrer</button>
+      <button class="btn btn-secondary btn-sm" (click)="reset()">Réinitialiser</button>
+    </div>
+  </div>
+</div>
