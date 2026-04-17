@@ -1,0 +1,47 @@
+<div class="card h-100" [class.border-primary]="selected" style="max-width:320px; cursor:pointer" (click)="select.emit(product)">
+
+  @if (product.imageUrl) {
+    <img [src]="product.imageUrl" class="card-img-top" alt="{{ product.name }}" style="height:160px; object-fit:cover" />
+  } @else {
+    <div class="bg-secondary d-flex align-items-center justify-content-center text-white" style="height:160px;">
+
+    </div>
+  }
+
+  <div class="card-body">
+    <h5 class="card-title">{{ product.name | uppercase }}</h5>
+    <p class="card-text text-muted small">{{ product.description }}</p>
+
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <span class="h5 mb-0">{{ product.price | currency:'EUR' }}</span>
+        @if (product.originalPrice) {
+          <s class="text-muted ms-2 small">{{ product.originalPrice | currency:'EUR' }}</s>
+          <span class="badge bg-danger ms-1">
+            -{{ product.price | discount:product.originalPrice! }}%
+          </span>
+        }
+      </div>
+      <div class="text-end">
+        @for (i of [1,2,3,4,5]; track i) {
+          <i class="bi" [class.bi-star-fill]="i <= product.rating" [class.bi-star]="i > product.rating" style="color:#f59e0b"></i>
+        }
+        <small class="text-muted d-block">({{ product.reviewCount }})</small>
+      </div>
+    </div>
+
+    <span class="badge mt-2" [class.bg-success]="product.stock > 10" [class.bg-warning]="product.stock > 0 && product.stock <= 10" [class.bg-danger]="product.stock === 0">
+      {{ product.stock | stockStatus }}
+    </span>
+
+    @if (product.stock === 0) {
+      <p class="text-danger mt-1 mb-0"><strong>Rupture</strong></p>
+    }
+  </div>
+
+  <div class="card-footer d-flex justify-content-between bg-light">
+    @if (product.stock > 0) {
+      <button class="btn btn-primary btn-sm" (click)="onAddToCart($event)">Ajouter au panier</button>
+    }
+  </div>
+</div>
